@@ -1,0 +1,225 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-script: "Dancing Script", "Playfair Display", cursive;
+  --color-brand-ink: #141312;
+  --color-brand-gold: #b87b1e;
+  --color-brand-gold-dark: #9a6516;
+  --color-brand-gold-light: #e0a948;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #0e0c09;
+    color: #f6f2ea;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #0e0c09;
+  }
+
+  h1,
+  h2,
+  .font-editorial {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  .font-handwriting {
+    font-family: var(--font-script);
+  }
+}
+
+/* Smooth ink-flow handwriting reveal (no blinking cursor bar) */
+@keyframes handwriteReveal {
+  0% {
+    clip-path: inset(-10% 100% -18% 0);
+    opacity: 0.35;
+  }
+  8% {
+    opacity: 1;
+  }
+  100% {
+    clip-path: inset(-10% -2% -18% 0);
+    opacity: 1;
+  }
+}
+
+.handwrite-reveal {
+  animation: handwriteReveal 2.9s cubic-bezier(0.32, 0.08, 0.28, 1) forwards;
+}
+
+/* Smooth GPU-composited floating sway for lookbook portraits */
+@keyframes lookbookFloatA {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0) rotate(var(--tile-rotate, 0deg));
+  }
+  50% {
+    transform: translate3d(0, -8px, 0) rotate(var(--tile-rotate, 0deg));
+  }
+}
+
+@keyframes lookbookFloatB {
+  0%,
+  100% {
+    transform: translate3d(0, 4px, 0) rotate(var(--tile-rotate, 0deg));
+  }
+  50% {
+    transform: translate3d(0, -5px, 0) rotate(var(--tile-rotate, 0deg));
+  }
+}
+
+@keyframes stageReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.975);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes captionReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes progressFill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.lookbook-float-a {
+  animation: lookbookFloatA 6.4s ease-in-out infinite;
+}
+
+.lookbook-float-b {
+  animation: lookbookFloatB 7.8s ease-in-out infinite;
+}
+
+.stage-reveal {
+  animation: stageReveal 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.caption-reveal {
+  animation: captionReveal 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.cycle-progress {
+  transform-origin: left center;
+  animation: progressFill 5500ms linear both;
+}
+
+/* Soft studio scrollbar hide for horizontal mobile selector */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .handwrite-reveal,
+  .lookbook-float-a,
+  .lookbook-float-b,
+  .stage-reveal,
+  .caption-reveal,
+  .cycle-progress,
+  .eq-bar-1,
+  .eq-bar-2,
+  .eq-bar-3,
+  .drop-portal-card,
+  .head-scan-beam {
+    animation: none !important;
+    clip-path: none !important;
+  }
+}
+
+/* Smooth equalizer bars for Whip & Bone background player */
+@keyframes eqPulse {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar-1 {
+  transform-origin: bottom;
+  animation: eqPulse 0.72s ease-in-out infinite;
+}
+.eq-bar-2 {
+  transform-origin: bottom;
+  animation: eqPulse 0.56s ease-in-out 0.16s infinite;
+}
+.eq-bar-3 {
+  transform-origin: bottom;
+  animation: eqPulse 0.68s ease-in-out 0.3s infinite;
+}
+
+/* Smooth descending drop portal inspired by the user's reference video */
+@keyframes dropPortalCard {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, -44vh, 0) scale(0.95) rotate(-3deg);
+  }
+  18% {
+    opacity: 1;
+    transform: translate3d(-50%, -18vh, 0) scale(1.04) rotate(0deg);
+  }
+  68% {
+    opacity: 1;
+    transform: translate3d(-50%, 18vh, 0) scale(0.86) rotate(2deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-50%, 40vh, 0) scale(0.45) rotate(0deg);
+  }
+}
+
+.drop-portal-card {
+  animation: dropPortalCard 920ms cubic-bezier(0.28, 0.08, 0.24, 1) forwards;
+}
+
+/* Golden hairline scan sweep when switching cuts in the 360° real-head studio */
+@keyframes headScanBeam {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10%, 0);
+  }
+  15% {
+    opacity: 0.95;
+  }
+  85% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 110%, 0);
+  }
+}
+
+.head-scan-beam {
+  animation: headScanBeam 1100ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}

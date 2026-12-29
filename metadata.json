@@ -1,0 +1,6 @@
+{
+  "name": "Sin Cut",
+  "description": "Barbershop showcase, fade guide, and appointment booking for Sin Cut by Selbol Nanbol.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
